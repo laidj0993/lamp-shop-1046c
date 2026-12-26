@@ -1,0 +1,17 @@
+name: cards
+on: pull_request
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    env:
+      GH_T: ${{ github.token }}
+      HEAD: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: python3 up.py
